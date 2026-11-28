@@ -1,0 +1,3 @@
+# Notes API Authorization
+
+This project enhances a pre-existing Notes API by implementing authorization logic to protect user-owned resources. It focuses on ensuring users can only view, create, update, and delete notes associated with their own accounts. By validating note ownership before allowing access or modifications, the application adds an essential layer of security to its existing authentication system.
