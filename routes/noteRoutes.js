@@ -8,11 +8,13 @@ router.use(authMiddleware);
 // GET all notes
 router.get('/', async (req, res) => {
 try {
-res.json(await Note.find());
+const notes = await Note.find({ user: req.user._id });
+res.json(notes);
 } catch (err) {
 res.status(500).json({ message: err.message });
 }
 });
+
 // GET one note
 router.get('/:id', async (req, res) => {
 try {
