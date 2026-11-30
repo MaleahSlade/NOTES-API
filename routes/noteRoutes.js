@@ -27,7 +27,11 @@ res.status(500).json({ message: err.message });
 // CREATE a note
 router.post('/', async (req, res) => {
 try {
-const note = await Note.create(req.body);
+const note = await Note.create({
+title: req.body.title,
+content: req.body.content,
+user: req.user._id,
+});
 res.status(201).json(note);
 } catch (err) {
 res.status(400).json({ message: err.message });
