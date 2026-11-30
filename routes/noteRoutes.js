@@ -15,11 +15,14 @@ res.status(500).json({ message: err.message });
 }
 });
 
-// GET one note
+// GET one note (owner only)
 router.get('/:id', async (req, res) => {
 try {
 const note = await Note.findById(req.params.id);
 if (!note) return res.status(404).json({ message: 'Note not found.' });
+if (note.user.toString() !== req.user._id.toString()) {
+return res.status(403).json({ message: 'User is not authorized to view this note.' });
+}
 res.json(note);
 } catch (err) {
 res.status(500).json({ message: err.message });
@@ -58,11 +61,15 @@ res.status(500).json({ message: err.message });
 }
 });
 
-// DELETE a note
+// DELETE a note (owner only)
 router.delete('/:id', async (req, res) => {
 try {
-const note = await Note.findByIdAndDelete(req.params.id);
+const note = await Note.findById(req.params.id);
 if (!note) return res.status(404).json({ message: 'Note not found.' });
+if (note.user.toString() !== req.user._id.toString()) {
+return res.status(403).json({ message: 'User is not authorized to delete this note.' });
+}
+await note.deleteOne();
 res.json({ message: 'Note deleted.' });
 } catch (err) {
 res.status(500).json({ message: err.message });
