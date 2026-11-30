@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import Note from '../../models/Note.js';
-import { authMiddleware } from '../../utils/auth.js';
+import Note from '../models/Note.js';
+import { authMiddleware } from '../utils/auth.js';
 
 const router = Router();
 
